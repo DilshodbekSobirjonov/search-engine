@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>Semantic Search</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-main">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span> Semantic Search</a>
+      <a class="nav-link" href="/er/">ER model <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="source-bar" id="source-bar" hidden>
+      <div class="source-inner">
+        <span class="source-label">Sources</span>
+        <div id="documents" class="documents" aria-label="Select documents to search"></div>
+        <span id="source-tokens" class="source-tokens" title="Selected document tokens estimated by the local tokenizer"></span>
+        <button type="button" id="add-document-top" class="add-document compact" aria-label="Add document" title="Add document"><span aria-hidden="true">+</span></button>
+      </div>
+      <div id="source-feedback"></div>
+    </div>
+  </header>
+
+  <input id="file" type="file" accept=".pdf,.txt,.md" data-max-bytes="<%= maxUploadBytes %>" data-max-text-bytes="<%= maxTextUploadBytes %>" hidden>
+
+  <main class="workspace welcome-mode" id="workspace">
+    <section class="welcome" id="welcome">
+      <h1>What would you like to find?</h1>
+      <p id="welcome-text">Add a document to start searching.</p>
+    </section>
+
+    <section class="thread" id="thread" aria-label="Questions and answers" hidden></section>
+
+    <section class="composer-region" id="composer-region">
+      <div id="composer-feedback">
+        <div class="upload-feedback" id="upload-feedback" hidden>
+          <p class="upload-name" id="upload-name"></p>
+          <progress id="upload-progress" max="100" value="0" hidden></progress>
+          <p class="status" id="upload-status" role="status"></p>
+        </div>
+      </div>
+      <form class="composer" id="ask-form">
+        <textarea id="question" aria-label="Your question" placeholder="Add a document to search…" maxlength="1000" rows="3" disabled required></textarea>
+        <div class="composer-actions">
+          <div class="composer-tools">
+            <button class="add-document" id="add-document" type="button"><span aria-hidden="true">+</span> Add document</button>
+            <label class="model-select" id="model-select" hidden>
+              <span class="visually-hidden">Answer model</span>
+              <select id="quality" aria-label="Answer model">
+                <option value="standard">Standard</option>
+                <option value="high">Higher quality</option>
+              </select>
+            </label>
+          </div>
+          <button id="ask-button" class="send-button" type="submit" aria-label="Find answer" title="Find answer" disabled>↑</button>
+        </div>
+      </form>
+      <p class="composer-note" id="composer-note">PDF up to <%= maxUploadBytes / (1024 * 1024 * 1024) %> GiB · TXT and Markdown</p>
+      <p class="status" id="ask-status" role="status"></p>
+    </section>
+  </main>
+
+  <template id="document-template">
+    <div class="document-chip">
+      <label class="document-toggle">
+        <input type="checkbox">
+        <span class="document-format"></span>
+        <span class="document-title"></span>
+        <span class="document-token-count" hidden></span>
+      </label>
+      <button class="delete-document" type="button" aria-label="Delete document" title="Delete document">×</button>
+    </div>
+  </template>
+
+  <template id="request-template">
+    <article class="request">
+      <div class="question-wrap">
+        <div class="question-bubble"></div>
+      </div>
+      <details class="request-process" aria-label="Search progress" open>
+        <summary class="process-heading">
+          <span class="process-label"><span class="process-chevron" aria-hidden="true"></span>Search progress <span class="request-id"></span><span class="process-dots" aria-hidden="true"></span></span>
+          <span class="process-stats"><span class="process-total">0 tokens</span><span class="process-cost" title="Estimated using Google's standard paid rates">≈ $0.000000</span><span class="process-duration" hidden></span></span>
+        </summary>
+        <div class="stages" aria-live="polite"></div>
+        <div class="process-footer">
+          <span class="process-state" role="status">Preparing…</span>
+          <span class="process-breakdown"></span>
+        </div>
+      </details>
+      <section class="result" hidden>
+        <div class="result-heading"><span class="answer-label">Answer</span><span class="result-state"></span></div>
+        <div class="answer"></div>
+        <details class="sources-details" hidden>
+          <summary class="sources-summary"></summary>
+          <div class="citations"></div>
+        </details>
+      </section>
+    </article>
+  </template>
+
+  <template id="stage-template">
+    <div class="stage" data-state="running">
+      <span class="stage-dot" aria-hidden="true"></span>
+      <div class="stage-body">
+        <div class="stage-heading"><span class="stage-title"></span><span class="stage-model"></span></div>
+        <div class="stage-detail"></div>
+        <div class="stage-query" hidden></div>
+        <div class="stage-probabilities" hidden></div>
+        <div class="stage-action" hidden></div>
+      </div>
+      <div class="stage-usage"></div>
+      <details class="stage-extras" hidden>
+        <summary class="trace-summary"></summary>
+        <div class="trace-content"></div>
+      </details>
+    </div>
+  </template>
+</body>
+</html>

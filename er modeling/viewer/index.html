@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semantic Search — ER Model</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../../src/models/schema.js"></script>
+  <script defer src="diagram.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brandmark" aria-hidden="true">SS</span><span>Semantic Search</span></div>
+    <span class="header-label">ER Model</span>
+  </header>
+
+  <main class="workspace">
+    <div class="heading">
+      <div>
+        <h1>Data architecture</h1>
+        <p>Sources → entries → searchable chunks</p>
+      </div>
+      <div class="switcher" aria-label="Data types">
+        <button type="button" data-mode="local" aria-pressed="true">Local types</button>
+        <button type="button" data-mode="mongo" aria-pressed="false">Original DMM</button>
+      </div>
+    </div>
+
+    <section class="canvas" aria-label="ER diagram">
+      <div class="diagram" id="diagram"></div>
+      <footer class="canvas-footer"><span><b class="legend-key">PK</b> Primary key</span><span><b class="legend-key foreign">FK</b> Foreign key</span><span><b class="optional-symbol">?</b> Optional field</span><span>1:N — one-to-many</span></footer>
+    </section>
+
+    <section class="inspector" aria-label="Model details">
+      <div class="detail" id="details" aria-live="polite"></div>
+      <div class="example-panel">
+        <div class="panel-heading"><h2>Example record</h2><span id="example-label"></span></div>
+        <pre id="example"></pre>
+        <p class="example-note">Illustrative example, not real data or embedding model output.</p>
+      </div>
+    </section>
+
+    <section class="decisions">
+      <h2>Open decisions</h2>
+      <ul>
+        <li><code>entries</code> boundaries and page mapping through <code>locator</code>.</li>
+        <li>Offset unit and inclusive/exclusive <code>start</code>/<code>end</code> rules.</li>
+        <li>When direct answers are allowed through <code>allow_direct</code>.</li>
+        <li>Storage, embedding model, and vector search method.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
